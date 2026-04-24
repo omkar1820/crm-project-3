@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deal Update - Rajwardhani CRM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fb;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        
+        .content {
+            padding: 35px 30px;
+        }
+        
+        .deal-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .deal-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .stage-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .stage-prospecting { background: #3b82f6; color: white; }
+        .stage-qualification { background: #8b5cf6; color: white; }
+        .stage-proposal { background: #f59e0b; color: white; }
+        .stage-negotiation { background: #ec489a; color: white; }
+        .stage-closing { background: #ef4444; color: white; }
+        .stage-won { background: #10b981; color: white; }
+        .stage-lost { background: #6b7280; color: white; }
+        
+        .deal-details {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .detail-value {
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        .amount {
+            font-size: 24px;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .btn-secondary {
+            flex: 1;
+            background: #e0e0e0;
+            color: #333;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .next-steps {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            .deal-name {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔄 Deal Status Update</h1>
+            <p>Important update on your deal</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <p>Dear <span th:text="${userName != null ? userName : 'Team Member'}">Team Member</span>,</p>
+            
+            <p>There has been an important update to the deal <strong th:text="${dealName}">Deal Name</strong>. Please review the details below:</p>
+            
+            <!-- Deal Card -->
+            <div class="deal-card">
+                <div class="deal-name" th:text="${dealName}">Enterprise Software Deal</div>
+                
+                <div>
+                    <span class="stage-badge" th:classappend="'stage-' + ${stage?.toLowerCase()}" th:text="${stage}">WON</span>
+                </div>
+                
+                <div class="deal-details">
+                    <div class="detail-row">
+                        <span class="detail-label">💰 Deal Amount:</span>
+                        <span class="detail-value amount" th:text="'₹' + ${#numbers.formatDecimal(amount, 0, 'COMMA')}">₹5,00,000</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🏢 Customer:</span>
+                        <span class="detail-value" th:text="${customerName}">ABC Corporation</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">👤 Owner:</span>
+                        <span class="detail-value" th:text="${ownerName}">John Doe</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">📅 Expected Close Date:</span>
+                        <span class="detail-value" th:text="${expectedCloseDate}">2024-02-15</span>
+                    </div>
+                    <div class="detail-row" th:if="${actualCloseDate != null}">
+                        <span class="detail-label">✅ Actual Close Date:</span>
+                        <span class="detail-value" th:text="${actualCloseDate}">2024-02-10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Next Steps Section -->
+            <div class="next-steps">
+                <strong>📋 Next Steps:</strong>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li th:if="${stage == 'WON'}">Schedule implementation kickoff meeting</li>
+                    <li th:if="${stage == 'WON'}">Prepare contract and legal documents</li>
+                    <li th:if="${stage == 'NEGOTIATION'}">Review pricing and terms</li>
+                    <li th:if="${stage == 'PROPOSAL'}">Follow up on proposal feedback</li>
+                    <li th:if="${stage == 'QUALIFICATION'}">Schedule product demo</li>
+                    <li th:if="${stage == 'LOST'}">Document loss reasons for analysis</li>
+                    <li th:if="${stage == 'LOST'}">Schedule follow-up for next quarter</li>
+                </ul>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="http://localhost:8080/crm/deals" class="btn-primary">View Deal Details</a>
+                <a href="http://localhost:8080/crm/dashboard" class="btn-secondary">Go to Dashboard</a>
+            </div>
+            
+            <!-- Additional Info -->
+            <div th:if="${stage == 'WON'}" style="margin-top: 20px; padding: 15px; background: #d1fae5; border-radius: 8px;">
+                <strong>🎉 Congratulations!</strong>
+                <p style="margin-top: 5px;">This deal has been successfully closed. Great work by the team!</p>
+            </div>
+            
+            <div th:if="${stage == 'LOST'}" style="margin-top: 20px; padding: 15px; background: #fee2e2; border-radius: 8px;">
+                <strong>📊 Deal Lost</strong>
+                <p style="margin-top: 5px;">Let's analyze what went wrong and improve our strategy for future deals.</p>
+            </div>
+            
+            <p style="margin-top: 25px; font-size: 13px; color: #666;">
+                <strong>Note:</strong> This is an automated notification from Rajwardhani CRM. Please take appropriate action based on the deal status.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Rajwardhani CRM</strong> - Smart Customer Relationship Management</p>
+            <p style="margin-top: 10px;">
+                <a href="http://localhost:8080/crm" style="color: #667eea;">Visit Website</a> | 
+                <a href="mailto:support@rajwardhani.com" style="color: #667eea;">Contact Support</a>
+            </p>
+            <p style="margin-top: 10px;">&copy; 2024 Rajwardhani CRM. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

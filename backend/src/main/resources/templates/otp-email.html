@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - Rajwardhani CRM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fb;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 550px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .otp-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .otp-code {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #667eea;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timer {
+            font-size: 14px;
+            color: #ef4444;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-box p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+        
+        .warning {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 480px) {
+            .otp-code {
+                font-size: 32px;
+                letter-spacing: 5px;
+                padding: 15px;
+            }
+            .content {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Email Verification</h1>
+            <p>Verify your email address to continue</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <p style="font-size: 16px; margin-bottom: 10px;">
+                Dear <span th:text="${name != null ? name : 'User'}">User</span>,
+            </p>
+            
+            <p>Thank you for registering with <strong>Rajwardhani CRM</strong>. Please use the following One-Time Password (OTP) to verify your email address:</p>
+            
+            <!-- OTP Box -->
+            <div class="otp-box">
+                <div class="otp-code" th:text="${otp}">123456</div>
+                <div class="timer">
+                    <i class="fas fa-clock"></i> This OTP will expire in <strong>5 minutes</strong>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>📌 How to verify:</strong></p>
+                <p>1. Copy the OTP code above</p>
+                <p>2. Go back to the login/registration page</p>
+                <p>3. Paste the OTP in the verification field</p>
+                <p>4. Click "Verify" to complete the process</p>
+            </div>
+            
+            <div class="warning">
+                <strong>⚠️ Security Alert:</strong> Never share this OTP with anyone, including our support team. Rajwardhani CRM will never ask for your OTP.
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <a href="http://localhost:8080/crm/login" class="button">Go to Login</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 13px; color: #666;">
+                If you didn't request this verification, please ignore this email or contact our support team.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Need help?</strong> Contact us: <a href="mailto:support@rajwardhani.com" style="color: #667eea;">support@rajwardhani.com</a></p>
+            <p style="margin-top: 10px;">&copy; 2024 Rajwardhani CRM. All rights reserved.</p>
+            <p>This is an automated message, please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

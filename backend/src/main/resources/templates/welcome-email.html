@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Rajwardhani CRM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fb;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .welcome-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .features {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .features h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .social-links {
+            margin: 15px 0;
+        }
+        
+        .social-links a {
+            color: #667eea;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .header {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Welcome to Rajwardhani CRM</h1>
+            <p>Your journey to better customer relationships starts here</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <div class="welcome-text">
+                Dear <span class="highlight" th:text="${name}">User</span>,
+            </div>
+            
+            <p>Thank you for choosing <strong>Rajwardhani CRM</strong>! We're thrilled to have you on board and look forward to helping you streamline your customer relationships and boost your sales.</p>
+            
+            <div class="features">
+                <h3>✨ What you can do with Rajwardhani CRM:</h3>
+                <ul class="feature-list">
+                    <li>Manage all your customers in one centralized database</li>
+                    <li>Track leads and monitor sales pipeline</li>
+                    <li>Create and manage deals with real-time updates</li>
+                    <li>Generate insightful reports and analytics</li>
+                    <li>Send automated emails and notifications</li>
+                    <li>Collaborate with your team members</li>
+                </ul>
+            </div>
+            
+            <p>To get started, simply log in to your account and explore the dashboard. You can begin by adding your first customer or lead.</p>
+            
+            <div style="text-align: center;">
+                <a href="http://localhost:8080/crm/login" class="button">Go to Dashboard</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 14px; color: #666;">
+                <strong>Need help?</strong> Check out our <a href="#" style="color: #667eea;">documentation</a> or contact our support team at <a href="mailto:support@rajwardhani.com" style="color: #667eea;">support@rajwardhani.com</a>
+            </p>
+            
+            <p style="margin-top: 20px;">
+                Best regards,<br>
+                <strong>The Rajwardhani CRM Team</strong>
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <p>&copy; 2024 Rajwardhani CRM. All rights reserved.</p>
+            <p>This email was sent to <span th:text="${email}">user@example.com</span></p>
+            <p><a href="#" style="color: #666;">Unsubscribe</a> | <a href="#" style="color: #666;">Privacy Policy</a></p>
+        </div>
+    </div>
+</body>
+</html>
