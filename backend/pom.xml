@@ -14,7 +14,7 @@
     <groupId>com.rajwardhani</groupId>
     <artifactId>crm</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>war</packaging>
+<packaging>jar</packaging>
     <name>CRM Application</name>
     <description>CRM System with Spring Boot</description>
 
